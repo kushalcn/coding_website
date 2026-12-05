@@ -1,0 +1,2367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080814">
+<title>KUSHAL.DEV — Mega Coding Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   KUSHAL.DEV — DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg:#080812;
+    --panel:#11111f;
+    --panel2:#171729;
+    --panel3:#202038;
+    --text:#f6f5ff;
+    --muted:#9999b3;
+    --purple:#a855f7;
+    --blue:#36a7ff;
+    --cyan:#00e5ff;
+    --pink:#ff43bd;
+    --green:#40f5a1;
+    --yellow:#ffd166;
+    --red:#ff617c;
+    --border:rgba(255,255,255,.09);
+    --sidebar:260px;
+    --radius:15px;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+::selection {
+    background:var(--purple);
+    color:white;
+}
+
+::-webkit-scrollbar {
+    width:7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background:linear-gradient(var(--purple),var(--cyan));
+    border-radius:20px;
+}
+
+.glow {
+    position:fixed;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(150px);
+    opacity:.10;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.glow.one {
+    background:#8a35ff;
+    top:-200px;
+    left:-180px;
+}
+
+.glow.two {
+    background:#00bfff;
+    right:-200px;
+    bottom:-150px;
+}
+
+.rgb {
+    background:linear-gradient(100deg,#ff4ab8,#a855f7,#39baff,#42f5b0);
+    background-size:250%;
+    color:transparent;
+    background-clip:text;
+    animation:rgb 7s linear infinite;
+}
+
+@keyframes rgb {
+    to { background-position:250%; }
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(12px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse {
+    50% {box-shadow:0 0 25px #a855f755;}
+}
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app {
+    min-height:100vh;
+}
+
+.sidebar {
+    width:var(--sidebar);
+    position:fixed;
+    inset:0 auto 0 0;
+    background:rgba(13,13,27,.97);
+    border-right:1px solid var(--border);
+    padding:23px 16px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+    transition:.3s;
+}
+
+.brand {
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:-1px;
+    padding:4px 10px 26px;
+}
+
+.brand span {
+    color:var(--cyan);
+}
+
+.sidebar-label {
+    color:#73738f;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:800;
+    padding:16px 10px 9px;
+}
+
+.nav-item {
+    width:100%;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#a7a7c0;
+    padding:11px 12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    text-align:left;
+    font-size:13px;
+    margin:2px 0;
+    transition:.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background:linear-gradient(100deg,#8d3ee72b,#00c8ff12);
+    color:white;
+}
+
+.nav-item.active {
+    border-left:3px solid var(--cyan);
+}
+
+.nav-icon {
+    width:22px;
+    text-align:center;
+    font-size:17px;
+}
+
+.sidebar-bottom {
+    margin-top:auto;
+    padding-top:20px;
+}
+
+.profile-mini {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    background:var(--panel2);
+    border-radius:12px;
+}
+
+.avatar {
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--purple),var(--blue));
+    border-radius:11px;
+    font-weight:900;
+}
+
+.profile-mini strong {
+    font-size:12px;
+}
+
+.profile-mini small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.main {
+    margin-left:var(--sidebar);
+    min-height:100vh;
+}
+
+.topbar {
+    position:sticky;
+    top:0;
+    height:68px;
+    z-index:50;
+    background:#090918eF;
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+}
+
+.topbar-left,
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.page-title {
+    font-weight:800;
+    font-size:16px;
+}
+
+.icon-button {
+    width:36px;
+    height:36px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:white;
+    border-radius:9px;
+}
+
+.xp-pill {
+    border:1px solid #a855f755;
+    background:#a855f71c;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:#d7b6ff;
+    font-weight:700;
+}
+
+.content {
+    max-width:1550px;
+    margin:auto;
+    padding:30px;
+}
+
+.view {
+    display:none;
+    animation:appear .3s ease;
+}
+
+.view.active {
+    display:block;
+}
+
+.heading {
+    margin-bottom:25px;
+}
+
+.heading small {
+    color:var(--cyan);
+    font-weight:800;
+    letter-spacing:2px;
+    font-size:10px;
+}
+
+.heading h1 {
+    font-size:clamp(25px,4vw,36px);
+    margin:8px 0;
+    letter-spacing:-1px;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* =========================================
+   COMPONENTS
+========================================= */
+
+.card {
+    background:linear-gradient(145deg,#17172a,#10101d);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:21px;
+    min-width:0;
+    transition:.25s;
+}
+
+.card:hover {
+    border-color:#a855f755;
+}
+
+.grid {
+    display:grid;
+    gap:17px;
+}
+
+.grid-2 {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid-3 {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.grid-4 {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.btn {
+    border:0;
+    border-radius:9px;
+    padding:10px 16px;
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    background:linear-gradient(110deg,#963ee8,#347ef5);
+    transition:.2s;
+}
+
+.btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 5px 20px #8548ec55;
+}
+
+.btn.secondary {
+    background:var(--panel3);
+    border:1px solid var(--border);
+}
+
+.btn.green {
+    background:linear-gradient(100deg,#119b73,#30d99c);
+    color:#061a13;
+}
+
+.btn.danger {
+    background:#8e3047;
+}
+
+.btn.small {
+    padding:7px 11px;
+}
+
+.input {
+    background:#090918;
+    color:white;
+    border:1px solid #383852;
+    border-radius:8px;
+    padding:11px;
+    width:100%;
+    outline:none;
+    font-size:12px;
+}
+
+.input:focus {
+    border-color:var(--cyan);
+}
+
+.muted {
+    color:var(--muted);
+}
+
+.tag {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#a855f71b;
+    color:#d8b6ff;
+    font-size:10px;
+    font-weight:800;
+}
+
+.stat {
+    padding:20px;
+}
+
+.stat .number {
+    font-size:28px;
+    font-weight:900;
+    margin:10px 0 3px;
+}
+
+.stat .label {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.stat .emoji {
+    font-size:22px;
+}
+
+.progress {
+    height:9px;
+    background:#292941;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress div {
+    height:100%;
+    background:linear-gradient(90deg,var(--purple),var(--cyan),var(--green));
+    border-radius:20px;
+    transition:.4s;
+}
+
+.divider {
+    height:1px;
+    background:var(--border);
+    margin:17px 0;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.welcome {
+    padding:30px;
+    min-height:210px;
+    background:
+      radial-gradient(circle at 80% 20%,#00cfff29,transparent 35%),
+      linear-gradient(120deg,#251343,#101c38 70%,#101c2a);
+    border:1px solid #a855f755;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    overflow:hidden;
+}
+
+.welcome h1 {
+    font-size:clamp(25px,4vw,39px);
+    margin:8px 0;
+}
+
+.welcome p {
+    color:#c4c2d8;
+    font-size:13px;
+}
+
+.welcome-art {
+    font-size:85px;
+    filter:drop-shadow(0 0 22px #00d4ff55);
+}
+
+.section-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin:28px 0 15px;
+}
+
+.section-row h2 {
+    font-size:16px;
+}
+
+.section-row span {
+    color:var(--cyan);
+    font-size:11px;
+}
+
+.course-card {
+    cursor:pointer;
+}
+
+.course-icon {
+    font-size:27px;
+    margin-bottom:13px;
+}
+
+.course-card h3 {
+    font-size:15px;
+    margin-bottom:7px;
+}
+
+.course-card p {
+    font-size:11px;
+    color:var(--muted);
+    min-height:38px;
+}
+
+.course-card .progress {
+    margin:14px 0 8px;
+}
+
+.course-meta {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* =========================================
+   COURSE PAGE
+========================================= */
+
+.course-layout {
+    display:grid;
+    grid-template-columns:280px minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+}
+
+.lesson-sidebar {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+}
+
+.lesson-sidebar h3 {
+    padding:17px;
+    font-size:13px;
+}
+
+.lesson-list {
+    max-height:650px;
+    overflow-y:auto;
+}
+
+.lesson-link {
+    width:100%;
+    text-align:left;
+    background:transparent;
+    border:0;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    padding:12px 14px;
+    font-size:11px;
+    display:flex;
+    gap:9px;
+    align-items:center;
+}
+
+.lesson-link:hover,
+.lesson-link.selected {
+    color:white;
+    background:#a855f71c;
+}
+
+.lesson-link.done {
+    color:var(--green);
+}
+
+.lesson-body {
+    min-width:0;
+}
+
+.lesson-body h2 {
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.lesson-body p {
+    color:#b3b3ca;
+    font-size:13px;
+    margin:12px 0;
+}
+
+.lesson-body pre {
+    background:#080812;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:18px;
+    color:#6af2b1;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    overflow:auto;
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.lesson-callout {
+    border-left:3px solid var(--cyan);
+    background:#00d4ff0d;
+    padding:15px;
+    border-radius:7px;
+    font-size:12px;
+    color:#c7d8e9;
+    margin:18px 0;
+}
+
+.lesson-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:20px;
+}
+
+/* =========================================
+   PLAYGROUND
+========================================= */
+
+.playground-toolbar {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.editor-tabs {
+    display:flex;
+    gap:6px;
+}
+
+.editor-tab {
+    padding:8px 13px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--muted);
+    border-radius:7px;
+    font-size:11px;
+}
+
+.editor-tab.active {
+    color:var(--cyan);
+    border-color:var(--cyan);
+}
+
+.editor-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.editor-panel {
+    border:1px solid var(--border);
+    background:#0c0c19;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.editor-header {
+    padding:11px 14px;
+    background:#171729;
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#c4c4d8;
+}
+
+.code-input {
+    display:block;
+    width:100%;
+    min-height:430px;
+    resize:vertical;
+    border:0;
+    outline:none;
+    padding:17px;
+    background:#0c0c19;
+    color:#b6f5d3;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    line-height:1.7;
+    tab-size:2;
+}
+
+.preview-frame {
+    width:100%;
+    height:430px;
+    border:0;
+    background:white;
+}
+
+/* =========================================
+   QUIZ
+========================================= */
+
+.quiz-option {
+    display:block;
+    padding:13px;
+    margin:9px 0;
+    border:1px solid var(--border);
+    background:#171729;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.quiz-option:hover {
+    border-color:var(--cyan);
+}
+
+.quiz-option input {
+    margin-right:9px;
+}
+
+.feedback {
+    margin-top:15px;
+    font-weight:700;
+    font-size:12px;
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.project-card {
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+.project-card h3 {
+    font-size:15px;
+}
+
+.project-card p {
+    color:var(--muted);
+    font-size:11px;
+    flex:1;
+}
+
+/* =========================================
+   CERTIFICATES
+========================================= */
+
+.certificate {
+    background:#f8f4ff;
+    color:#1a1730;
+    padding:35px 22px;
+    border:8px double #a855f7;
+    text-align:center;
+    border-radius:7px;
+}
+
+.certificate h2 {
+    color:#7739bc;
+    font-size:24px;
+    margin:14px 0;
+}
+
+.certificate .recipient {
+    font-family:Georgia,serif;
+    font-size:30px;
+    font-weight:bold;
+    margin:15px;
+}
+
+.certificate p {
+    font-size:12px;
+    color:#514a67;
+}
+
+/* =========================================
+   TOAST + MODAL
+========================================= */
+
+.toast {
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    z-index:999;
+    background:#22223b;
+    border:1px solid #a855f7;
+    padding:14px 18px;
+    border-radius:10px;
+    font-size:12px;
+    opacity:0;
+    transform:translateY(20px);
+    pointer-events:none;
+    transition:.3s;
+}
+
+.toast.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:500;
+    background:#000b;
+    place-items:center;
+    padding:20px;
+}
+
+.modal.show {
+    display:grid;
+}
+
+.modal-content {
+    max-width:500px;
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--purple);
+    border-radius:15px;
+    padding:24px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+.mobile-menu {
+    display:none;
+}
+
+@media(max-width:1100px) {
+    .grid-4 {grid-template-columns:repeat(2,1fr);}
+    .course-layout {grid-template-columns:230px 1fr;}
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        transform:translateX(-100%);
+        box-shadow:20px 0 60px #0008;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .main {
+        margin-left:0;
+    }
+
+    .mobile-menu {
+        display:block;
+    }
+
+    .content {
+        padding:20px 15px;
+    }
+
+    .topbar {
+        padding:0 15px;
+    }
+
+    .course-layout {
+        grid-template-columns:1fr;
+    }
+
+    .lesson-sidebar {
+        max-height:250px;
+    }
+
+    .lesson-list {
+        max-height:190px;
+    }
+}
+
+@media(max-width:600px) {
+    .grid-2,.grid-3,.grid-4 {
+        grid-template-columns:1fr;
+    }
+
+    .editor-grid {
+        grid-template-columns:1fr;
+    }
+
+    .welcome-art {
+        display:none;
+    }
+
+    .welcome {
+        padding:22px;
+    }
+
+    .stats-mobile {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .code-input,.preview-frame {
+        min-height:280px;
+        height:280px;
+    }
+
+    .topbar-right .hide-mobile {
+        display:none;
+    }
+}
+
+@media print {
+    body * {
+        visibility:hidden;
+    }
+
+    #certificatePrint,
+    #certificatePrint * {
+        visibility:visible;
+    }
+
+    #certificatePrint {
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="app">
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand rgb">KUSHAL<span>.DEV</span></div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">▦</span> Dashboard
+    </button>
+
+    <button class="nav-item" data-view="html">
+        <span class="nav-icon">🌐</span> HTML Academy
+    </button>
+
+    <button class="nav-item" data-view="css">
+        <span class="nav-icon">🎨</span> CSS Academy
+    </button>
+
+    <button class="nav-item" data-view="javascript">
+        <span class="nav-icon">⚡</span> JavaScript Academy
+    </button>
+
+    <button class="nav-item" data-view="bootstrap">
+        <span class="nav-icon">🅱</span> Bootstrap Academy
+    </button>
+
+    <div class="sidebar-label">DEVELOPMENT</div>
+
+    <button class="nav-item" data-view="playground">
+        <span class="nav-icon">⌨</span> Code Playground
+    </button>
+
+    <button class="nav-item" data-view="projects">
+        <span class="nav-icon">📁</span> Projects Lab
+    </button>
+
+    <button class="nav-item" data-view="quiz">
+        <span class="nav-icon">🧠</span> Quiz Center
+    </button>
+
+    <div class="sidebar-label">MY ACCOUNT</div>
+
+    <button class="nav-item" data-view="achievements">
+        <span class="nav-icon">🏆</span> Achievements
+    </button>
+
+    <button class="nav-item" data-view="certificates">
+        <span class="nav-icon">🎓</span> Certificates
+    </button>
+
+    <button class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙</span> Settings
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="profile-mini">
+            <div class="avatar">K</div>
+            <div>
+                <strong id="sidebarName">Kushal</strong>
+                <small id="sidebarLevel">Level 1 Developer</small>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="icon-button mobile-menu" onclick="toggleSidebar()">☰</button>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+        </div>
+
+        <div class="topbar-right">
+            <span class="xp-pill">⚡ <span id="topXP">0</span> XP</span>
+            <span class="tag hide-mobile" id="topLevel">LEVEL 1</span>
+            <button class="icon-button" title="Dashboard" onclick="navigate('dashboard')">⌂</button>
+        </div>
+    </header>
+
+    <div class="content">
+
+<!-- =========================================
+     DASHBOARD VIEW
+========================================= -->
+
+<section class="view active" id="view-dashboard">
+
+    <div class="welcome">
+        <div>
+            <span class="tag">✦ YOUR CODING UNIVERSE</span>
+            <h1>Welcome back, <span class="rgb" id="welcomeName">Kushal</span> 👋</h1>
+            <p>Your next big idea starts with one line of code.</p>
+            <br>
+            <button class="btn" onclick="navigate('html')">Continue Learning →</button>
+            <button class="btn secondary" onclick="navigate('playground')">Open Playground</button>
+        </div>
+        <div class="welcome-art">👨‍💻</div>
+    </div>
+
+    <div class="grid grid-4" style="margin-top:18px">
+        <div class="card stat">
+            <div class="emoji">⚡</div>
+            <div class="number rgb" id="dashXP">0</div>
+            <div class="label">Total XP</div>
+        </div>
+        <div class="card stat">
+            <div class="emoji">📚</div>
+            <div class="number" id="dashLessons">0</div>
+            <div class="label">Lessons Completed</div>
+        </div>
+        <div class="card stat">
+            <div class="emoji">🏅</div>
+            <div class="number" id="dashBadges">0</div>
+            <div class="label">Achievements</div>
+        </div>
+        <div class="card stat">
+            <div class="emoji">🚀</div>
+            <div class="number" id="dashProjects">0</div>
+            <div class="label">Projects Completed</div>
+        </div>
+    </div>
+
+    <div class="section-row">
+        <h2>Your Learning Academies</h2>
+        <span>EXPLORE COURSES →</span>
+    </div>
+
+    <div class="grid grid-4" id="dashboardCourses"></div>
+
+    <div class="grid grid-2" style="margin-top:20px">
+
+        <div class="card">
+            <h3>⚡ Developer Level</h3>
+            <h2 style="font-size:30px;margin:12px 0" id="levelNumber">Level 1</h2>
+            <p class="muted" id="levelDescription">Begin your journey!</p>
+            <div class="divider"></div>
+            <div class="progress"><div id="levelProgress" style="width:0%"></div></div>
+            <p class="muted" style="font-size:11px;margin-top:8px" id="levelXP">0 / 100 XP</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Today's Mission</h3>
+            <p class="muted" style="margin:12px 0">Complete one lesson from any academy and earn 25 XP.</p>
+            <button class="btn" onclick="navigate('html')">Start Mission</button>
+            <p style="font-size:11px;color:var(--green);margin-top:10px" id="dailyStatus">Mission available</p>
+        </div>
+
+    </div>
+
+    <div class="section-row">
+        <h2>Recent Activity</h2>
+        <span>YOUR PROGRESS</span>
+    </div>
+
+    <div class="card" id="activityList">
+        <p class="muted">Your learning activity will appear here.</p>
+    </div>
+
+</section>
+
+<!-- =========================================
+     ACADEMY VIEW TEMPLATE
+========================================= -->
+
+<section class="view" id="view-html">
+    <div class="heading">
+        <small>01 / WEB STRUCTURE</small>
+        <h1>HTML <span class="rgb">ACADEMY</span></h1>
+        <p>Master the language that builds the web.</p>
+    </div>
+    <div id="course-html"></div>
+</section>
+
+<section class="view" id="view-css">
+    <div class="heading">
+        <small>02 / WEB DESIGN</small>
+        <h1>CSS <span class="rgb">ACADEMY</span></h1>
+        <p>Design beautiful, responsive websites.</p>
+    </div>
+    <div id="course-css"></div>
+</section>
+
+<section class="view" id="view-javascript">
+    <div class="heading">
+        <small>03 / PROGRAMMING</small>
+        <h1>JAVASCRIPT <span class="rgb">ACADEMY</span></h1>
+        <p>Make your websites interactive and dynamic.</p>
+    </div>
+    <div id="course-javascript"></div>
+</section>
+
+<section class="view" id="view-bootstrap">
+    <div class="heading">
+        <small>04 / UI FRAMEWORK</small>
+        <h1>BOOTSTRAP <span class="rgb">ACADEMY</span></h1>
+        <p>Build responsive interfaces with a CSS framework.</p>
+    </div>
+    <div id="course-bootstrap"></div>
+</section>
+
+<!-- =========================================
+     PLAYGROUND
+========================================= -->
+
+<section class="view" id="view-playground">
+
+    <div class="heading">
+        <small>DEVELOPER STUDIO</small>
+        <h1>ADVANCED <span class="rgb">PLAYGROUND</span></h1>
+        <p>Write HTML, CSS and JavaScript in one editor.</p>
+    </div>
+
+    <div class="playground-toolbar">
+        <div class="editor-tabs">
+            <button class="editor-tab active" data-editor="htmlEditor">HTML</button>
+            <button class="editor-tab" data-editor="cssEditor">CSS</button>
+            <button class="editor-tab" data-editor="jsEditor">JavaScript</button>
+        </div>
+        <div>
+            <button class="btn small" onclick="runPlayground()">▶ Run</button>
+            <button class="btn secondary small" onclick="resetPlayground()">Reset</button>
+            <button class="btn secondary small" onclick="downloadCode()">↓ Download</button>
+        </div>
+    </div>
+
+    <div class="editor-grid">
+        <div class="editor-panel">
+            <div class="editor-header">
+                <span id="editorFileName">index.html</span>
+                <span>● READY</span>
+            </div>
+            <textarea class="code-input" id="htmlEditor" spellcheck="false"><h1>Hello, Kushal!</h1>
+<p>Welcome to my coding playground.</p>
+<button onclick="sayHello()">Click me</button>
+<p id="message"></p></textarea>
+
+            <textarea class="code-input" id="cssEditor" spellcheck="false" style="display:none">body {
+    font-family: Arial;
+    padding: 30px;
+    background: #f2f2ff;
+}
+
+h1 {
+    color: purple;
+}
+
+button {
+    background: purple;
+    color: white;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+}</textarea>
+
+            <textarea class="code-input" id="jsEditor" spellcheck="false" style="display:none">function sayHello() {
+    document.getElementById("message").textContent =
+        "You just ran JavaScript!";
+}</textarea>
+        </div>
+
+        <div class="editor-panel">
+            <div class="editor-header">
+                <span>🌐 LIVE PREVIEW</span>
+                <span>OUTPUT</span>
+            </div>
+            <iframe class="preview-frame" id="playgroundPreview" title="Code playground preview" sandbox="allow-scripts"></iframe>
+        </div>
+    </div>
+
+    <p class="muted" style="font-size:11px;margin-top:12px">
+        Tip: Edit the HTML, CSS or JavaScript tab, then press Run. The preview is sandboxed.
+    </p>
+
+</section>
+
+<!-- =========================================
+     PROJECT LAB
+========================================= -->
+
+<section class="view" id="view-projects">
+
+    <div class="heading">
+        <small>BUILD REAL THINGS</small>
+        <h1>PROJECT <span class="rgb">LAB</span></h1>
+        <p>Choose a project, build it and mark it complete.</p>
+    </div>
+
+    <div class="grid grid-3" id="projectGrid"></div>
+
+</section>
+
+<!-- =========================================
+     QUIZ CENTER
+========================================= -->
+
+<section class="view" id="view-quiz">
+
+    <div class="heading">
+        <small>TEST YOUR KNOWLEDGE</small>
+        <h1>QUIZ <span class="rgb">CENTER</span></h1>
+        <p>Practice with questions from all four academies.</p>
+    </div>
+
+    <div class="card" style="max-width:750px;margin:auto">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="tag" id="quizCategory">HTML QUIZ</span>
+            <span class="muted" id="quizCounter">Question 1</span>
+        </div>
+
+        <div class="divider"></div>
+        <h2 id="quizQuestion" style="font-size:20px;margin:15px 0"></h2>
+        <div id="quizOptions"></div>
+        <p class="feedback" id="quizFeedback"></p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+            <button class="btn" onclick="answerQuiz()">Check Answer</button>
+            <button class="btn secondary" onclick="nextQuiz()">Next Question →</button>
+            <button class="btn secondary" onclick="restartQuiz()">Restart</button>
+        </div>
+        <div class="divider"></div>
+        <p class="muted" id="quizScore">Score: 0</p>
+    </div>
+
+</section>
+
+<!-- =========================================
+     ACHIEVEMENTS
+========================================= -->
+
+<section class="view" id="view-achievements">
+
+    <div class="heading">
+        <small>YOUR REWARDS</small>
+        <h1>ACHIEVE <span class="rgb">GREATNESS</span></h1>
+        <p>Unlock badges as you progress through the academy.</p>
+    </div>
+
+    <div class="grid grid-3" id="achievementGrid"></div>
+
+</section>
+
+<!-- =========================================
+     CERTIFICATES
+========================================= -->
+
+<section class="view" id="view-certificates">
+
+    <div class="heading">
+        <small>PROVE YOUR SKILLS</small>
+        <h1>MY <span class="rgb">CERTIFICATES</span></h1>
+        <p>Complete a course to unlock its certificate.</p>
+    </div>
+
+    <div class="grid grid-2" id="certificateCourses"></div>
+
+    <div class="card" style="margin-top:20px">
+        <h3>Certificate Preview</h3>
+        <p class="muted" style="font-size:11px;margin:8px 0 18px">Your certificate will appear here after you unlock a course.</p>
+        <div id="certificatePrint"></div>
+        <button class="btn" onclick="printCertificate()">🖨 Print Certificate</button>
+    </div>
+
+</section>
+
+<!-- =========================================
+     SETTINGS
+========================================= -->
+
+<section class="view" id="view-settings">
+
+    <div class="heading">
+        <small>PERSONALIZE YOUR SPACE</small>
+        <h1>MY <span class="rgb">SETTINGS</span></h1>
+        <p>Manage your local academy profile and data.</p>
+    </div>
+
+    <div class="card" style="max-width:650px">
+        <h3>👤 Developer Profile</h3>
+        <label class="muted" style="font-size:11px">Display name</label>
+        <input class="input" id="nameSetting" placeholder="Your name">
+
+        <label class="muted" style="font-size:11px">Your developer goal</label>
+        <input class="input" id="goalSetting" placeholder="Example: Become a web developer">
+
+        <button class="btn" onclick="saveSettings()">Save Profile</button>
+
+        <div class="divider"></div>
+
+        <h3>💾 Data Management</h3>
+        <p class="muted" style="font-size:11px;margin:8px 0">Your progress is saved in this browser.</p>
+
+        <button class="btn secondary" onclick="exportData()">Export Progress</button>
+        <button class="btn danger" onclick="resetData()">Reset All Progress</button>
+    </div>
+
+</section>
+
+    </div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================
+   KUSHAL.DEV APPLICATION ENGINE
+========================================= */
+
+/* -----------------------------------------
+   1. COURSE DATABASE
+----------------------------------------- */
+
+const courses = {
+
+html: {
+    name:"HTML Academy",
+    icon:"🌐",
+    description:"Structure websites with HTML.",
+    lessons:[
+        ["Introduction to HTML","HTML is the standard markup language for creating webpages.","HTML describes the structure of a webpage using elements.","<!DOCTYPE html>\n<html>\n<head>\n<title>My Page</title>\n</head>\n<body>\n<h1>Hello World</h1>\n</body>\n</html>"],
+        ["Document Structure","An HTML document has a doctype, html, head and body.","The head stores metadata. The body contains visible content.","<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>My Website</title>\n</head>\n<body>\nWelcome!\n</body>\n</html>"],
+        ["HTML Headings","Headings range from h1 to h6.","Use a logical heading hierarchy for accessibility and organization.","<h1>Main Heading</h1>\n<h2>Section</h2>\n<h3>Subsection</h3>"],
+        ["Paragraphs","The p element represents a paragraph.","Browsers add spacing around paragraphs by default.","<p>This is a paragraph.</p>\n<p>This is another paragraph.</p>"],
+        ["Line Breaks","The br element inserts a line break.","Use br for meaningful line breaks, not general spacing.","First line<br>Second line"],
+        ["Text Formatting","HTML provides strong, em, mark, small and more.","Prefer semantic emphasis where possible.","<strong>Important</strong>\n<em>Emphasized</em>\n<mark>Highlighted</mark>\n<small>Small text</small>"],
+        ["HTML Links","The a element creates a hyperlink.","The href attribute defines its destination.","<a href=\"https://example.com\">Visit Example</a>"],
+        ["HTML Images","The img element embeds an image.","Always include descriptive alt text.","<img src=\"photo.jpg\" alt=\"A mountain landscape\" width=\"300\">"],
+        ["Ordered Lists","The ol element creates a numbered list.","Each list item is written inside li.","<ol>\n<li>Plan</li>\n<li>Code</li>\n<li>Test</li>\n</ol>"],
+        ["Unordered Lists","The ul element creates a bulleted list.","Use lists for related groups of items.","<ul>\n<li>HTML</li>\n<li>CSS</li>\n<li>JavaScript</li>\n</ul>"],
+        ["HTML Tables","Tables organize tabular data.","Use th for headings and td for data cells.","<table>\n<tr><th>Name</th><th>Score</th></tr>\n<tr><td>Kushal</td><td>95</td></tr>\n</table>"],
+        ["HTML Forms","Forms collect user information.","Labels help users understand input fields.","<form>\n<label for=\"name\">Name</label>\n<input id=\"name\" type=\"text\">\n<button>Submit</button>\n</form>"],
+        ["Input Types","Inputs support many types.","Choose the input type that matches the information.","<input type=\"text\">\n<input type=\"email\">\n<input type=\"number\">\n<input type=\"date\">"],
+        ["Form Validation","HTML offers built-in validation.","Required and type attributes help validate data.","<input type=\"email\" required>\n<input type=\"text\" minlength=\"3\" required>"],
+        ["Buttons","Buttons trigger actions or submit forms.","Use button type to define its behavior.","<button type=\"button\">Click</button>\n<button type=\"submit\">Submit</button>"],
+        ["Select Menus","Select creates a dropdown menu.","Option elements define choices.","<select>\n<option>HTML</option>\n<option>CSS</option>\n</select>"],
+        ["Textarea","Textarea accepts multi-line text.","Use rows and cols or CSS to control its size.","<textarea rows=\"5\" placeholder=\"Write here\"></textarea>"],
+        ["Semantic HTML","Semantic tags describe the purpose of content.","Semantic structure helps accessibility and maintainability.","<header>Header</header>\n<nav>Navigation</nav>\n<main>Main</main>\n<footer>Footer</footer>"],
+        ["Header and Footer","Header contains introductory content. Footer contains closing information.","They can be used at page or section level.","<header><h1>My Site</h1></header>\n<footer>Copyright 2026</footer>"],
+        ["Navigation","Nav groups important navigation links.","Use meaningful link text.","<nav>\n<a href=\"#home\">Home</a>\n<a href=\"#about\">About</a>\n</nav>"],
+        ["Main and Section","Main contains the page's primary content. Section groups related content.","A page normally has one main element.","<main>\n<section><h2>About</h2></section>\n</main>"],
+        ["Article and Aside","Article represents self-contained content. Aside contains related information.","Choose elements based on meaning.","<article><h2>News</h2><p>Story</p></article>\n<aside>Related links</aside>"],
+        ["Audio","Audio embeds sound content.","The controls attribute provides playback controls.","<audio controls>\n<source src=\"audio.mp3\" type=\"audio/mpeg\">\n</audio>"],
+        ["Video","Video embeds video content.","Provide controls and appropriate source formats.","<video controls width=\"320\">\n<source src=\"video.mp4\" type=\"video/mp4\">\n</video>"],
+        ["Iframes","Iframe embeds another browsing context.","Use a descriptive title and embed only trusted sources.","<iframe src=\"https://example.com\" title=\"Example\"></iframe>"],
+        ["HTML Entities","Entities represent reserved characters and symbols.","Common examples include ampersand and less-than.","&amp; &lt; &gt; &copy; &nbsp;"],
+        ["Abbreviations","Abbr can provide the full meaning of an abbreviation.","Use the title attribute to explain an abbreviation.","<abbr title=\"HyperText Markup Language\">HTML</abbr>"],
+        ["Details and Summary","Details creates expandable information.","Summary provides the visible label.","<details>\n<summary>More information</summary>\n<p>Extra content.</p>\n</details>"],
+        ["Metadata","Metadata describes the document.","Charset and viewport metadata are important.","<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"],
+        ["Accessibility Basics","Accessible websites work better for more people.","Use labels, alt text, semantic HTML and keyboard-friendly controls.","<label for=\"email\">Email</label>\n<input id=\"email\" type=\"email\">\n<img src=\"photo.jpg\" alt=\"A clear description\">"]
+    ]
+},
+
+css: {
+    name:"CSS Academy",
+    icon:"🎨",
+    description:"Style and design modern websites.",
+    lessons:[
+        ["Introduction to CSS","CSS controls the visual appearance of HTML.","CSS rules contain selectors and declarations.","h1 {\n color: purple;\n font-size: 32px;\n}"],
+        ["Adding CSS","CSS can be inline, internal or external.","External stylesheets are reusable and easier to maintain.","<link rel=\"stylesheet\" href=\"style.css\">"],
+        ["Selectors","Selectors target HTML elements.","Element, class and ID selectors are common.","p { color: white; }\n.card { padding: 20px; }\n#main { width: 100%; }"],
+        ["Colors","CSS supports named, hexadecimal, RGB and HSL colors.","Choose accessible text and background contrast.","h1 { color: #a855f7; }\np { color: rgb(0,200,255); }"],
+        ["Typography","Typography controls how text appears.","Use font size, weight, line height and family.","body { font-family: Arial; }\nh1 { font-size: 32px; font-weight: 800; }"],
+        ["Backgrounds","Background properties add colors and images.","Gradients create smooth color transitions.","body {\n background: linear-gradient(120deg,#17113b,#071d35);\n}"],
+        ["Borders","Borders outline elements.","Control width, style, color and radius.",".card {\n border: 1px solid #444;\n border-radius: 12px;\n}"],
+        ["The Box Model","Every element has content, padding, border and margin.","Box sizing changes how dimensions are calculated.","* { box-sizing: border-box; }\n.card { padding: 20px; margin: 10px; }"],
+        ["Width and Height","Width and height control element dimensions.","Min and max constraints help responsive layouts.",".box { width: 100%; max-width: 500px; min-height: 150px; }"],
+        ["Display","Display controls layout behavior.","Common values include block, inline, inline-block and none.",".hidden { display: none; }\n.row { display: flex; }"],
+        ["Positioning","Position controls how elements are placed.","Static, relative, absolute, fixed and sticky are common values.",".header {\n position: sticky;\n top: 0;\n}"],
+        ["Z-index","Z-index controls stacking order of positioned elements.","A stacking context affects how layers interact.",".modal { position: fixed; z-index: 100; }"],
+        ["Flexbox","Flexbox lays out items along one dimension.","Use justify-content and align-items for alignment.",".container {\n display: flex;\n justify-content: space-between;\n align-items: center;\n gap: 20px;\n}"],
+        ["Flex Wrap","Flex wrap allows items to move to another row.","It helps layouts adapt to narrow screens.",".cards {\n display: flex;\n flex-wrap: wrap;\n gap: 15px;\n}"],
+        ["CSS Grid","Grid creates two-dimensional layouts.","Define rows and columns with grid-template properties.",".grid {\n display: grid;\n grid-template-columns: repeat(3,1fr);\n gap: 20px;\n}"],
+        ["Responsive Design","Responsive design adapts to different screen sizes.","Media queries apply styles at selected widths.","@media(max-width:700px) {\n .grid { grid-template-columns: 1fr; }\n}"],
+        ["Pseudo-classes","Pseudo-classes target element states.","Hover, focus and checked are useful examples.","button:hover { background: purple; }\ninput:focus { outline: 2px solid cyan; }"],
+        ["Pseudo-elements","Pseudo-elements style parts of elements.","Before and after can add decorative content.",".title::after {\n content: \" ✦\";\n color: cyan;\n}"],
+        ["Transitions","Transitions animate property changes smoothly.","Specify property and duration.",".card { transition: transform .3s; }\n.card:hover { transform: translateY(-5px); }"],
+        ["Transforms","Transforms rotate, scale and move elements.","Transforms do not change normal document flow.",".box:hover { transform: scale(1.05) rotate(2deg); }"],
+        ["Animations","Keyframes define animation stages.","Use animation name and duration.","@keyframes glow {\n 50% { box-shadow: 0 0 25px cyan; }\n}\n.card { animation: glow 2s infinite; }"],
+        ["CSS Variables","Custom properties store reusable values.","Declare variables in a suitable scope."," :root { --accent: #a855f7; }\nbutton { background: var(--accent); }"],
+        ["Gradients","Gradients blend multiple colors.","Linear and radial gradients are common.",".hero {\n background: radial-gradient(circle,#522b87,transparent);\n}"],
+        ["Shadows","Box shadows create depth.","Use subtle shadows to establish hierarchy.",".card { box-shadow: 0 10px 30px #0005; }"],
+        ["Overflow","Overflow controls content outside an element's box.","Values include auto, hidden, scroll and visible.",".panel { overflow: auto; max-height: 300px; }"],
+        ["Logical Properties","Logical properties adapt to writing direction.","Use inline and block dimensions.",".box {\n padding-inline: 20px;\n margin-block: 15px;\n}"],
+        ["Units","CSS has absolute and relative units.","Rem, em, %, vw and vh can support flexible layouts.",".title { font-size: 2rem; }\n.container { width: min(90%,1100px); }"],
+        ["Responsive Images","Images should adapt to their containers.","Object-fit helps control image cropping.","img { max-width: 100%; height: auto; }\n.cover { object-fit: cover; }"],
+        ["CSS Architecture","Organized CSS is easier to maintain.","Use meaningful class names and reusable components.",".button { padding: 10px 16px; }\n.button-primary { background: purple; }"],
+        ["Final CSS Project","Combine CSS techniques to build a responsive interface.","Use grid, variables, typography and interactions together.",".site {\n display: grid;\n grid-template-columns: repeat(auto-fit,minmax(220px,1fr));\n gap: 20px;\n}"]
+    ]
+},
+
+javascript: {
+    name:"JavaScript Academy",
+    icon:"⚡",
+    description:"Learn logic and interactive programming.",
+    lessons:[
+        ["Introduction to JavaScript","JavaScript adds behavior and interactivity to websites.","It can respond to events and update webpage content.","console.log(\"Hello, world!\");"],
+        ["Adding JavaScript","Scripts can be included with the script element.","External files are commonly loaded with defer.","<script src=\"app.js\" defer><\/script>"],
+        ["Variables","Variables store information.","Use const by default and let when reassignment is needed.","const name = \"Kushal\";\nlet score = 0;"],
+        ["Data Types","JavaScript has strings, numbers, booleans, objects and more.","typeof can inspect a value's type.","const title = \"Developer\";\nconst age = 15;\nconst active = true;"],
+        ["Operators","Operators perform calculations and comparisons.","Arithmetic, comparison and logical operators are common.","const total = 10 + 5;\nconst valid = total >= 15;"],
+        ["Strings","Strings represent text.","Template literals allow embedded expressions.","const name = \"Kushal\";\nconst message = `Hello ${name}`;"],
+        ["Numbers","Numbers support arithmetic operations.","Number methods can format numeric values.","const price = 100;\nconst tax = price * 0.1;"],
+        ["Conditions","If and else choose between different paths.","Conditions evaluate to true or false.","if (score >= 50) {\n console.log(\"Passed\");\n} else {\n console.log(\"Try again\");\n}"],
+        ["Switch","Switch compares a value against multiple cases.","Break prevents fall-through in ordinary cases.","switch(day) {\n case 1: console.log(\"Monday\"); break;\n default: console.log(\"Other day\");\n}"],
+        ["For Loops","For loops repeat a block of code.","Use a counter or iterable.","for(let i=1;i<=5;i++) {\n console.log(i);\n}"],
+        ["While Loops","While repeats while a condition is true.","Make sure the condition eventually changes.","let count = 0;\nwhile(count < 3) {\n count++;\n}"],
+        ["Functions","Functions group reusable behavior.","Parameters accept input and return provides output.","function add(a,b) {\n return a+b;\n}\nconsole.log(add(3,4));"],
+        ["Arrow Functions","Arrow functions provide concise function syntax.","They are especially useful for callbacks.","const multiply = (a,b) => a*b;"],
+        ["Arrays","Arrays store ordered collections.","Indexing starts at zero.","const skills = [\"HTML\",\"CSS\",\"JS\"];\nconsole.log(skills[0]);"],
+        ["Array Methods","Array methods help transform and inspect collections.","Map, filter and find are frequently used.","const numbers = [1,2,3];\nconst doubled = numbers.map(n => n*2);"],
+        ["Objects","Objects store key-value pairs.","Properties describe an object.","const user = {\n name:\"Kushal\",\n role:\"Developer\"\n};"],
+        ["DOM Introduction","The DOM represents a webpage as objects.","JavaScript can select and update DOM elements.","document.querySelector(\"h1\").textContent = \"Hello!\";"],
+        ["Events","Events represent user or browser actions.","Add event listeners to respond to them.","document.querySelector(\"button\").addEventListener(\"click\", () => {\n alert(\"Clicked!\");\n});"],
+        ["Input Handling","Input events detect changes to form fields.","Read the value property of an input.","const value = document.querySelector(\"input\").value;"],
+        ["Creating Elements","JavaScript can create and append elements.","Use createElement and append.","const item = document.createElement(\"li\");\nitem.textContent = \"New item\";\ndocument.querySelector(\"ul\").append(item);"],
+        ["JSON","JSON is a text format for structured data.","Parse JSON text or stringify JavaScript values.","const text = JSON.stringify({name:\"Kushal\"});\nconst data = JSON.parse(text);"],
+        ["Local Storage","Local storage stores text in the browser.","Do not store passwords or sensitive information here.","localStorage.setItem(\"theme\",\"dark\");\nconst theme = localStorage.getItem(\"theme\");"],
+        ["Timers","Timers schedule functions.","Timeout runs once; interval repeats.","setTimeout(() => console.log(\"Hello\"),1000);"],
+        ["Error Handling","Try and catch handle exceptions.","Provide useful fallback behavior.","try {\n JSON.parse(\"invalid\");\n} catch(error) {\n console.log(\"Invalid data\");\n}"],
+        ["Promises","Promises represent future results.","They can be handled with then and catch.","Promise.resolve(\"Done\").then(value => console.log(value));"],
+        ["Async and Await","Async functions work with promises.","Await pauses the async function until a promise settles.","async function load() {\n const response = await fetch(\"data.json\");\n return response.json();\n}"],
+        ["Destructuring","Destructuring extracts values from arrays and objects.","It makes assignments more concise.","const user = {name:\"Kushal\",level:2};\nconst {name,level} = user;"],
+        ["Spread Syntax","Spread expands iterable values or object properties.","It can create shallow copies.","const first = [1,2];\nconst second = [...first,3];"],
+        ["Modules","Modules divide code into reusable files.","Use export and import in module scripts.","export const greeting = \"Hello\";\n// import {greeting} from './app.js';"],
+        ["Final JavaScript Project","Combine DOM, events, arrays and storage.","Build a useful interactive application.","const tasks = [];\nfunction addTask(task) {\n tasks.push(task);\n return tasks.length;\n}"]
+    ]
+},
+
+bootstrap: {
+    name:"Bootstrap Academy",
+    icon:"🅱",
+    description:"Build responsive layouts with Bootstrap.",
+    lessons:[
+        ["Introduction to Bootstrap","Bootstrap is a popular front-end framework.","It includes CSS components and responsive utilities.","<!-- Add Bootstrap CSS to your document -->\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">"],
+        ["Containers","Containers provide responsive content widths.","Container and container-fluid are common options.","<div class=\"container\">Content</div>\n<div class=\"container-fluid\">Full width</div>"],
+        ["Grid System","Bootstrap grid uses rows and columns.","Columns adapt using responsive breakpoints.","<div class=\"container\">\n<div class=\"row\">\n<div class=\"col-md-6\">Left</div>\n<div class=\"col-md-6\">Right</div>\n</div></div>"],
+        ["Breakpoints","Breakpoints control layout changes at screen widths.","Bootstrap includes sm, md, lg, xl and xxl.","<div class=\"col-12 col-md-6 col-lg-4\">Card</div>"],
+        ["Typography","Bootstrap offers text utilities and heading styles.","Use utility classes for alignment and weight.","<h1 class=\"display-4\">Hello</h1>\n<p class=\"lead\">Welcome!</p>"],
+        ["Colors","Bootstrap provides contextual color classes.","Use text and background utilities.","<p class=\"text-primary\">Primary</p>\n<div class=\"bg-dark text-white\">Dark panel</div>"],
+        ["Buttons","Bootstrap includes styled button classes.","Combine variants and sizes.","<button class=\"btn btn-primary\">Primary</button>\n<button class=\"btn btn-outline-success\">Success</button>"],
+        ["Cards","Cards group content into flexible panels.","Cards can include images, titles and body content.","<div class=\"card\">\n<div class=\"card-body\">\n<h5 class=\"card-title\">Title</h5>\n<p class=\"card-text\">Description</p>\n</div></div>"],
+        ["Navbar","Navbar creates responsive navigation.","Navbar expansion can be configured at breakpoints.","<nav class=\"navbar navbar-expand-lg bg-dark navbar-dark\">\n<div class=\"container\"><a class=\"navbar-brand\" href=\"#\">Brand</a></div>\n</nav>"],
+        ["Forms","Bootstrap provides consistent form styling.","Use form-control and form-label.","<label class=\"form-label\">Email</label>\n<input class=\"form-control\" type=\"email\">"],
+        ["Spacing Utilities","Spacing classes control margins and padding.","Use m, p, mx, py and breakpoint variants.","<div class=\"p-4 mt-3\">Spaced content</div>"],
+        ["Flex Utilities","Bootstrap flex classes help align items.","Use d-flex, justify-content and align-items.","<div class=\"d-flex justify-content-between align-items-center\">Content</div>"],
+        ["Images","Bootstrap image utilities help responsive images.","Use img-fluid to scale images.","<img class=\"img-fluid rounded\" src=\"photo.jpg\" alt=\"Photo\">"],
+        ["Tables","Bootstrap table classes style tabular data.","Use table-striped or table-hover.","<table class=\"table table-striped\">\n<tr><th>Name</th></tr>\n<tr><td>Kushal</td></tr>\n</table>"],
+        ["Alerts","Alerts display contextual messages.","Choose a contextual variant.","<div class=\"alert alert-success\">Saved!</div>"],
+        ["Badges","Badges display compact labels.","Use contextual background classes.","<span class=\"badge text-bg-primary\">New</span>"],
+        ["List Groups","List groups organize related items.","Use list-group-item for each entry.","<ul class=\"list-group\">\n<li class=\"list-group-item\">HTML</li>\n<li class=\"list-group-item\">CSS</li>\n</ul>"],
+        ["Accordion","Accordion organizes expandable sections.","Bootstrap's JavaScript bundle enables interactive behavior.","<div class=\"accordion\" id=\"demo\">\n<div class=\"accordion-item\">\n<h2 class=\"accordion-header\">\n<button class=\"accordion-button\" data-bs-toggle=\"collapse\" data-bs-target=\"#one\">Open</button>\n</h2>\n<div id=\"one\" class=\"accordion-collapse collapse show\"><div class=\"accordion-body\">Content</div></div>\n</div></div>"],
+        ["Modal","Modal displays content in an overlay.","Bootstrap modal requires JavaScript.","<button class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#demoModal\">Open</button>"],
+        ["Utilities","Utilities provide quick styling classes.","Display, border, shadow and sizing utilities are common.","<div class=\"d-flex shadow rounded p-3\">Utility demo</div>"],
+        ["Icons","Bootstrap Icons is a separate icon library.","Load its stylesheet before using icon classes.","<i class=\"bi bi-code-slash\"></i>"],
+        ["Responsive Design","Bootstrap supports mobile-first responsive layouts.","Combine breakpoints and fluid containers.","<div class=\"container-fluid\"><div class=\"row g-3\"><div class=\"col-12 col-sm-6 col-lg-3\">Card</div></div></div>"],
+        ["Bootstrap Grid Practice","Practice combining responsive columns.","Column widths at a breakpoint should total 12 for a full row.","<div class=\"row\">\n<div class=\"col-lg-4\">One</div>\n<div class=\"col-lg-8\">Two</div>\n</div>"],
+        ["Bootstrap Icons and Themes","Themes can be customized with CSS variables and custom rules.","Load your own stylesheet after Bootstrap.","<link rel=\"stylesheet\" href=\"custom.css\">"],
+        ["Final Bootstrap Project","Combine components into a responsive dashboard.","Use a navbar, grid, cards, buttons and forms.","<div class=\"container py-5\">\n<h1 class=\"mb-4\">Dashboard</h1>\n<div class=\"row g-3\">\n<div class=\"col-md-4\"><div class=\"card\"><div class=\"card-body\">Stats</div></div></div>\n</div></div>"]
+    ]
+}
+
+};
+
+/* -----------------------------------------
+   2. PROJECT DATABASE
+----------------------------------------- */
+
+const projects = [
+    ["Personal Portfolio","🌐","Build your own professional portfolio.","HTML","Beginner",80],
+    ["Restaurant Website","🍔","Design a restaurant menu with food cards.","CSS","Beginner",100],
+    ["Student Registration","📝","Create a validated student registration form.","HTML","Beginner",100],
+    ["RGB Gaming Hub","🎮","Create a gaming homepage and game gallery.","CSS","Intermediate",150],
+    ["To-Do Application","✅","Build an interactive task manager.","JavaScript","Intermediate",150],
+    ["Digital Calculator","🧮","Build a calculator using JavaScript.","JavaScript","Intermediate",150],
+    ["Quiz Application","🧠","Create a multiple-choice quiz.","JavaScript","Intermediate",180],
+    ["School Dashboard","🏫","Create a responsive school dashboard.","Bootstrap","Intermediate",180],
+    ["Weather Interface","🌤️","Build a weather interface using sample data.","JavaScript","Advanced",200],
+    ["Coding Academy","💻","Build your own learning platform.","Full Stack UI","Advanced",250],
+    ["Product Landing Page","🛍️","Create a modern product landing page.","CSS","Intermediate",150],
+    ["Photo Gallery","🖼️","Build a responsive image gallery.","CSS","Beginner",100]
+];
+
+/* -----------------------------------------
+   3. QUIZ DATABASE
+----------------------------------------- */
+
+const quizQuestions = [
+    ["HTML","What does HTML stand for?",["HyperText Markup Language","HighText Machine Language","Home Tool Markup Language"],0],
+    ["HTML","Which tag creates a paragraph?",["<para>","<p>","<text>"],1],
+    ["HTML","Which attribute specifies an image source?",["href","alt","src"],2],
+    ["HTML","Which element creates an unordered list?",["<ul>","<ol>","<li>"],0],
+    ["HTML","Which element creates a hyperlink?",["<link>","<a>","<href>"],1],
+    ["CSS","Which property changes text color?",["font-color","color","text-style"],1],
+    ["CSS","Which property adds space inside an element?",["margin","padding","outline"],1],
+    ["CSS","Which layout system is one-dimensional?",["Grid","Flexbox","Table"],1],
+    ["CSS","Which selector targets a class?",["#name",".name","name"],1],
+    ["CSS","Which property rounds corners?",["border-radius","corner","round"],0],
+    ["JavaScript","Which keyword declares a constant?",["var","let","const"],2],
+    ["JavaScript","Which method selects an element by CSS selector?",["querySelector","getStyle","selectHTML"],0],
+    ["JavaScript","Which symbol is used for strict equality?",["=","==","==="],2],
+    ["JavaScript","Which method adds an item to the end of an array?",["push","pop","shift"],0],
+    ["JavaScript","Which method listens for an event?",["addEventListener","listenTo","eventAdd"],0],
+    ["Bootstrap","What is Bootstrap?",["A programming language","A CSS framework","A database"],1],
+    ["Bootstrap","Which class creates a responsive container?",[".container",".box",".wrapper"],0],
+    ["Bootstrap","Which class styles a primary button?",["button-primary","btn-primary","primary-btn"],1],
+    ["Bootstrap","Which class creates a row?",[".line",".row",".grid-row"],1],
+    ["Bootstrap","Which class styles a form input?",["form-input","form-control","input-control"],1]
+];
+
+/* -----------------------------------------
+   4. APP STATE
+----------------------------------------- */
+
+const STORAGE_KEY = "kushalDevMega_v1";
+
+const defaultState = {
+    name:"Kushal",
+    goal:"Become a creative developer",
+    xp:0,
+    completed:{},
+    projects:[],
+    badges:[],
+    activities:[],
+    dailyDone:false
+};
+
+function loadState() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? {...defaultState,...saved} : {...defaultState};
+    } catch {
+        return {...defaultState};
+    }
+}
+
+let state = loadState();
+
+function saveState() {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+}
+
+function addActivity(message) {
+    state.activities.unshift({
+        message,
+        date:new Date().toLocaleDateString()
+    });
+    state.activities = state.activities.slice(0,8);
+    saveState();
+}
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+/* -----------------------------------------
+   5. NAVIGATION
+----------------------------------------- */
+
+function navigate(view) {
+    const target = document.getElementById("view-"+view);
+    if(!target) return;
+
+    document.querySelectorAll(".view").forEach(el=>el.classList.remove("active"));
+    target.classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(el=>{
+        el.classList.toggle("active",el.dataset.view===view);
+    });
+
+    const names = {
+        dashboard:"Dashboard",
+        html:"HTML Academy",
+        css:"CSS Academy",
+        javascript:"JavaScript Academy",
+        bootstrap:"Bootstrap Academy",
+        playground:"Code Playground",
+        projects:"Projects Lab",
+        quiz:"Quiz Center",
+        achievements:"Achievements",
+        certificates:"Certificates",
+        settings:"Settings"
+    };
+
+    document.getElementById("pageTitle").textContent = names[view] || "KUSHAL.DEV";
+
+    document.getElementById("sidebar").classList.remove("open");
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    if(view==="dashboard") renderDashboard();
+    if(view==="projects") renderProjects();
+    if(view==="achievements") renderAchievements();
+    if(view==="certificates") renderCertificates();
+    if(view==="settings") renderSettings();
+}
+
+document.querySelectorAll(".nav-item").forEach(button=>{
+    button.addEventListener("click",()=>navigate(button.dataset.view));
+});
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+/* -----------------------------------------
+   6. LEVEL SYSTEM
+----------------------------------------- */
+
+function getLevel() {
+    return Math.floor(state.xp/100)+1;
+}
+
+function getLevelProgress() {
+    return state.xp%100;
+}
+
+function updateLevelUI() {
+    const level = getLevel();
+    const progress = getLevelProgress();
+
+    document.getElementById("topXP").textContent = state.xp;
+    document.getElementById("topLevel").textContent = "LEVEL "+level;
+    document.getElementById("sidebarLevel").textContent = "Level "+level+" Developer";
+
+    document.getElementById("levelNumber").textContent = "Level "+level;
+    document.getElementById("levelProgress").style.width = progress+"%";
+    document.getElementById("levelXP").textContent = progress+" / 100 XP";
+
+    const descriptions = [
+        "Begin your journey!",
+        "You're building momentum!",
+        "A growing developer!",
+        "Creative problem solver!",
+        "Code explorer!",
+        "Future tech creator!"
+    ];
+
+    document.getElementById("levelDescription").textContent =
+        descriptions[Math.min(level-1,descriptions.length-1)];
+}
+
+function awardXP(amount,reason) {
+    state.xp += amount;
+    addActivity(reason+" — +"+amount+" XP");
+    saveState();
+    updateUI();
+    checkBadges();
+    notify("+"+amount+" XP earned! ⚡");
+}
+
+/* -----------------------------------------
+   7. COURSE RENDERER
+----------------------------------------- */
+
+let selectedLessons = {};
+
+function courseProgress(id) {
+    const done = state.completed[id] || [];
+    return Math.round(done.length/courses[id].lessons.length*100);
+}
+
+function renderCourse(id) {
+    const course = courses[id];
+    const root = document.getElementById("course-"+id);
+    const completed = state.completed[id] || [];
+
+    root.innerHTML = `
+        <div class="card" style="margin-bottom:17px">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div>
+                    <h2>${course.icon} ${course.name}</h2>
+                    <p class="muted" style="font-size:11px;margin-top:5px">${course.description}</p>
+                </div>
+                <span class="tag">${completed.length}/${course.lessons.length} LESSONS</span>
+            </div>
+            <div class="progress" style="margin-top:15px">
+                <div style="width:${courseProgress(id)}%"></div>
+            </div>
+        </div>
+
+        <div class="course-layout">
+            <aside class="lesson-sidebar">
+                <h3>📚 Course Curriculum</h3>
+                <div class="lesson-list" id="lesson-list-${id}"></div>
+            </aside>
+            <article class="lesson-body card" id="lesson-body-${id}">
+                <span class="tag">WELCOME</span>
+                <h2 style="margin-top:15px">Start learning ${course.name}</h2>
+                <p>Select a lesson from the curriculum to begin.</p>
+                <button class="btn" onclick="openLesson('${id}',0)">Start First Lesson →</button>
+            </article>
+        </div>
+    `;
+
+    const list = document.getElementById("lesson-list-"+id);
+
+    course.lessons.forEach((lesson,index)=>{
+        const button = document.createElement("button");
+        button.className = "lesson-link";
+        button.dataset.index = index;
+
+        if(completed.includes(index)) button.classList.add("done");
+
+        button.innerHTML = `
+            <span>${completed.includes(index)?"✓":"○"}</span>
+            <span>${String(index+1).padStart(2,"0")}. ${lesson[0]}</span>
+        `;
+
+        button.addEventListener("click",()=>openLesson(id,index));
+        list.appendChild(button);
+    });
+}
+
+function openLesson(id,index) {
+    selectedLessons[id] = index;
+
+    const course = courses[id];
+    const lesson = course.lessons[index];
+    const completed = state.completed[id] || [];
+    const isDone = completed.includes(index);
+
+    document.querySelectorAll("#lesson-list-"+id+" .lesson-link").forEach(el=>{
+        el.classList.toggle("selected",Number(el.dataset.index)===index);
+    });
+
+    const body = document.getElementById("lesson-body-"+id);
+
+    body.innerHTML = `
+        <span class="tag">${course.name.toUpperCase()}</span>
+        <h2 style="margin-top:15px">${String(index+1).padStart(2,"0")}. ${lesson[0]}</h2>
+        <p>${lesson[1]}</p>
+
+        <div class="lesson-callout">
+            <strong>💡 Key concept</strong><br>
+            ${lesson[2]}
+        </div>
+
+        <h3 style="font-size:13px;margin:18px 0 10px">Code example</h3>
+        <pre>${escapeHTML(lesson[3])}</pre>
+
+        <div class="lesson-callout">
+            <strong>🧪 Practice task</strong><br>
+            Open the Code Playground and experiment with this example.
+            Change the values and observe what happens.
+        </div>
+
+        <div class="lesson-actions">
+            <button class="btn" onclick="navigate('playground')">Open Playground ↗</button>
+            <button class="btn green" onclick="completeCurrentLesson('${id}',${index})">
+                ${isDone?"✓ Completed":"Mark Complete +25 XP"}
+            </button>
+            ${index>0?`<button class="btn secondary" onclick="openLesson('${id}',${index-1})">← Previous</button>`:""}
+            ${index<course.lessons.length-1?`<button class="btn secondary" onclick="openLesson('${id}',${index+1})">Next Lesson →</button>`:""}
+        </div>
+    `;
+
+    body.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
+
+function completeCurrentLesson(id,index) {
+    state.completed[id] ||= [];
+
+    if(state.completed[id].includes(index)) {
+        notify("This lesson is already completed.");
+        return;
+    }
+
+    state.completed[id].push(index);
+    awardXP(25,courses[id].name+" lesson completed");
+    renderCourse(id);
+    openLesson(id,index);
+    checkDaily();
+}
+
+/* -----------------------------------------
+   8. DASHBOARD
+----------------------------------------- */
+
+function totalLessonsCompleted() {
+    return Object.values(state.completed).reduce((sum,list)=>sum+list.length,0);
+}
+
+function totalLessons() {
+    return Object.values(courses).reduce((sum,course)=>sum+course.lessons.length,0);
+}
+
+function renderDashboard() {
+    document.getElementById("welcomeName").textContent = state.name;
+    document.getElementById("dashXP").textContent = state.xp;
+    document.getElementById("dashLessons").textContent = totalLessonsCompleted();
+    document.getElementById("dashBadges").textContent = state.badges.length;
+    document.getElementById("dashProjects").textContent = state.projects.length;
+
+    const grid = document.getElementById("dashboardCourses");
+    grid.innerHTML = "";
+
+    Object.entries(courses).forEach(([id,course])=>{
+        const done = (state.completed[id] || []).length;
+        const percent = courseProgress(id);
+
+        const card = document.createElement("div");
+        card.className = "card course-card";
+        card.innerHTML = `
+            <div class="course-icon">${course.icon}</div>
+            <h3>${course.name}</h3>
+            <p>${course.description}</p>
+            <div class="progress"><div style="width:${percent}%"></div></div>
+            <div class="course-meta">
+                <span>${done}/${course.lessons.length} lessons</span>
+                <span>${percent}%</span>
+            </div>
+        `;
+        card.addEventListener("click",()=>navigate(id));
+        grid.appendChild(card);
+    });
+
+    const activity = document.getElementById("activityList");
+
+    activity.innerHTML = state.activities.length
+        ? state.activities.map(item=>`
+            <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:11px">
+                <span style="color:var(--green)">●</span>
+                ${escapeHTML(item.message)}
+                <span class="muted" style="float:right">${escapeHTML(item.date)}</span>
+            </div>
+        `).join("")
+        : '<p class="muted">No activity yet. Complete a lesson to get started!</p>';
+
+    updateLevelUI();
+}
+
+function updateUI() {
+    updateLevelUI();
+    renderDashboard();
+}
+
+/* -----------------------------------------
+   9. PROJECT LAB
+----------------------------------------- */
+
+function renderProjects() {
+    const grid = document.getElementById("projectGrid");
+    grid.innerHTML = "";
+
+    projects.forEach((project,index)=>{
+        const done = state.projects.includes(index);
+        const card = document.createElement("div");
+        card.className = "card project-card";
+
+        card.innerHTML = `
+            <div style="font-size:30px">${project[1]}</div>
+            <span class="tag">${project[4]}</span>
+            <h3>${project[0]}</h3>
+            <p>${project[2]}</p>
+            <div class="course-meta">
+                <span>${project[3]}</span>
+                <span>${project[5]} XP</span>
+            </div>
+            <button class="btn ${done?"secondary":"green"}" ${done?"disabled":""}>
+                ${done?"✓ Completed":"Mark Project Complete"}
+            </button>
+        `;
+
+        card.querySelector("button").addEventListener("click",()=>{
+            completeProject(index);
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+function completeProject(index) {
+    if(state.projects.includes(index)) return;
+
+    state.projects.push(index);
+    awardXP(projects[index][5],"Project completed: "+projects[index][0]);
+    renderProjects();
+}
+
+/* -----------------------------------------
+   10. QUIZ CENTER
+----------------------------------------- */
+
+let quizIndex = 0;
+let quizPoints = 0;
+let quizAnswered = false;
+let quizFinished = false;
+
+function displayQuiz() {
+    if(quizIndex>=quizQuestions.length) {
+        finishQuiz();
+        return;
+    }
+
+    const q = quizQuestions[quizIndex];
+
+    document.getElementById("quizCategory").textContent = q[0].toUpperCase()+" QUIZ";
+    document.getElementById("quizCounter").textContent =
+        "Question "+(quizIndex+1)+" / "+quizQuestions.length;
+    document.getElementById("quizQuestion").textContent = q[1];
+
+    const root = document.getElementById("quizOptions");
+    root.innerHTML = "";
+
+    q[2].forEach((option,index)=>{
+        const label = document.createElement("label");
+        label.className = "quiz-option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "quiz-choice";
+        radio.value = index;
+
+        label.append(radio,document.createTextNode(option));
+        root.appendChild(label);
+    });
+
+    document.getElementById("quizFeedback").textContent = "";
+    document.getElementById("quizScore").textContent = "Score: "+quizPoints;
+    quizAnswered = false;
+}
+
+function answerQuiz() {
+    if(quizFinished) return;
+    if(quizAnswered) return;
+
+    const selected = document.querySelector('input[name="quiz-choice"]:checked');
+
+    if(!selected) {
+        document.getElementById("quizFeedback").textContent = "Choose an answer first.";
+        return;
+    }
+
+    quizAnswered = true;
+    const correct = Number(selected.value)===quizQuestions[quizIndex][3];
+
+    document.getElementById("quizFeedback").textContent = correct
+        ? "✓ Correct! Well done."
+        : "✗ Not quite. Keep practising.";
+
+    if(correct) quizPoints++;
+
+    document.getElementById("quizScore").textContent =
+        "Score: "+quizPoints;
+}
+
+function nextQuiz() {
+    if(quizFinished) return;
+
+    if(!quizAnswered) {
+        notify("Answer the current question first.");
+        return;
+    }
+
+    quizIndex++;
+    displayQuiz();
+}
+
+function finishQuiz() {
+    quizFinished = true;
+
+    document.getElementById("quizCategory").textContent = "QUIZ COMPLETED";
+    document.getElementById("quizCounter").textContent = "FINISHED";
+    document.getElementById("quizQuestion").textContent =
+        "You scored "+quizPoints+" out of "+quizQuestions.length+"!";
+
+    document.getElementById("quizOptions").innerHTML = "";
+    document.getElementById("quizFeedback").textContent =
+        quizPoints>=15?"🏆 Excellent work!":"Good effort! Keep learning.";
+
+    if(quizPoints>0) awardXP(quizPoints*5,"Quiz completed");
+}
+
+function restartQuiz() {
+    quizIndex=0;
+    quizPoints=0;
+    quizAnswered=false;
+    quizFinished=false;
+    displayQuiz();
+}
+
+/* -----------------------------------------
+   11. ACHIEVEMENTS
+----------------------------------------- */
+
+const achievements = [
+    ["First Steps","Complete your first lesson.","🌱",()=>totalLessonsCompleted()>=1],
+    ["Getting Started","Complete five lessons.","🔥",()=>totalLessonsCompleted()>=5],
+    ["Dedicated Learner","Complete fifteen lessons.","📚",()=>totalLessonsCompleted()>=15],
+    ["HTML Explorer","Complete HTML Academy.","🌐",()=>courseProgress("html")===100],
+    ["Style Artist","Complete CSS Academy.","🎨",()=>courseProgress("css")===100],
+    ["Logic Builder","Complete JavaScript Academy.","⚡",()=>courseProgress("javascript")===100],
+    ["Framework Fan","Complete Bootstrap Academy.","🅱",()=>courseProgress("bootstrap")===100],
+    ["Project Creator","Complete your first project.","🛠️",()=>state.projects.length>=1],
+    ["Builder","Complete five projects.","🚀",()=>state.projects.length>=5],
+    ["XP Collector","Earn 500 XP.","💎",()=>state.xp>=500],
+    ["Level Five","Reach level five.","👑",()=>getLevel()>=5],
+    ["Academy Champion","Complete all four academies.","🏆",()=>Object.keys(courses).every(id=>courseProgress(id)===100)]
+];
+
+function checkBadges() {
+    achievements.forEach((badge,index)=>{
+        if(badge[3]() && !state.badges.includes(index)) {
+            state.badges.push(index);
+            addActivity("Achievement unlocked: "+badge[0]);
+            notify("🏆 Achievement unlocked: "+badge[0]);
+        }
+    });
+    saveState();
+}
+
+function renderAchievements() {
+    checkBadges();
+
+    const grid = document.getElementById("achievementGrid");
+    grid.innerHTML = "";
+
+    achievements.forEach((badge,index)=>{
+        const unlocked = state.badges.includes(index);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div style="font-size:34px;filter:${unlocked?"none":"grayscale(1)"}">${badge[2]}</div>
+            <h3 style="margin:12px 0">${badge[0]}</h3>
+            <p class="muted" style="font-size:11px">${badge[1]}</p>
+            <div style="margin-top:15px;color:${unlocked?"var(--green)":"var(--muted)"};font-size:11px;font-weight:800">
+                ${unlocked?"✓ UNLOCKED":"🔒 LOCKED"}
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+/* -----------------------------------------
+   12. CERTIFICATES
+----------------------------------------- */
+
+let currentCertificate = null;
+
+function renderCertificates() {
+    const root = document.getElementById("certificateCourses");
+    root.innerHTML = "";
+
+    Object.entries(courses).forEach(([id,course])=>{
+        const complete = courseProgress(id)===100;
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${course.icon} ${course.name}</h3>
+            <p class="muted" style="font-size:11px;margin:10px 0">
+                ${complete?"Course completed. Certificate unlocked!":"Complete all "+course.lessons.length+" lessons to unlock."}
+            </p>
+            <div class="progress"><div style="width:${courseProgress(id)}%"></div></div>
+            <button class="btn ${complete?"green":"secondary"}" style="margin-top:15px" ${complete?"":"disabled"}>
+                ${complete?"View Certificate":"Locked"}
+            </button>
+        `;
+
+        card.querySelector("button").addEventListener("click",()=>{
+            if(complete) showCertificate(id);
+        });
+
+        root.appendChild(card);
+    });
+}
+
+function showCertificate(id) {
+    currentCertificate = id;
+    const course = courses[id];
+
+    document.getElementById("certificatePrint").innerHTML = `
+        <div class="certificate">
+            <div style="font-size:13px;letter-spacing:5px">KUSHAL.DEV ACADEMY</div>
+            <h2>CERTIFICATE OF COMPLETION</h2>
+            <p>This certificate is presented to</p>
+            <div class="recipient">${escapeHTML(state.name)}</div>
+            <p>For successfully completing the learning course</p>
+            <h2>${course.name}</h2>
+            <p>Completed ${course.lessons.length} lessons</p>
+            <div style="margin-top:35px;display:flex;justify-content:space-around;gap:10px">
+                <div><strong>KUSHAL.DEV</strong><br><small>Learning Platform</small></div>
+                <div><strong>${new Date().toLocaleDateString()}</strong><br><small>Date of Completion</small></div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("certificatePrint").scrollIntoView({behavior:"smooth"});
+}
+
+function printCertificate() {
+    if(!currentCertificate) {
+        notify("Unlock a course certificate first.");
+        return;
+    }
+    window.print();
+}
+
+/* -----------------------------------------
+   13. PLAYGROUND
+----------------------------------------- */
+
+const starter = {
+    html:document.getElementById("htmlEditor").value,
+    css:document.getElementById("cssEditor").value,
+    js:document.getElementById("jsEditor").value
+};
+
+document.querySelectorAll(".editor-tab").forEach(tab=>{
+    tab.addEventListener("click",()=>{
+        const id = tab.dataset.editor;
+
+        document.querySelectorAll(".editor-tab").forEach(el=>el.classList.remove("active"));
+        tab.classList.add("active");
+
+        ["htmlEditor","cssEditor","jsEditor"].forEach(editor=>{
+            document.getElementById(editor).style.display =
+                editor===id?"block":"none";
+        });
+
+        document.getElementById("editorFileName").textContent =
+            id==="htmlEditor"?"index.html":id==="cssEditor"?"style.css":"script.js";
+    });
+});
+
+function runPlayground() {
+    const html = document.getElementById("htmlEditor").value;
+    const css = document.getElementById("cssEditor").value;
+    const js = document.getElementById("jsEditor").value;
+
+    const documentCode = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>${css.replace(/<\/style/gi,"<\\/style")}</style>
+</head>
+<body>
+${html.replace(/<\/body/gi,"<\\/body")}
+<script>
+try {
+${js.replace(/<\/script/gi,"<\\/script")}
+} catch(error) {
+document.body.insertAdjacentHTML("beforeend",
+'<pre style="color:red"></pre>');
+document.querySelector("pre").textContent = error.message;
+}
+<\/script>
+</body>
+</html>`;
+
+    document.getElementById("playgroundPreview").srcdoc = documentCode;
+    notify("Preview updated!");
+}
+
+function resetPlayground() {
+    document.getElementById("htmlEditor").value = starter.html;
+    document.getElementById("cssEditor").value = starter.css;
+    document.getElementById("jsEditor").value = starter.js;
+    runPlayground();
+}
+
+function downloadCode() {
+    const html = document.getElementById("htmlEditor").value;
+    const css = document.getElementById("cssEditor").value;
+    const js = document.getElementById("jsEditor").value;
+
+    const output = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+${css}
+</style>
+</head>
+<body>
+${html}
+<script>
+${js}
+<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([output],{type:"text/html"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "my-kushal-project.html";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+/* -----------------------------------------
+   14. SETTINGS
+----------------------------------------- */
+
+function renderSettings() {
+    document.getElementById("nameSetting").value = state.name;
+    document.getElementById("goalSetting").value = state.goal;
+}
+
+function saveSettings() {
+    const name = document.getElementById("nameSetting").value.trim();
+    const goal = document.getElementById("goalSetting").value.trim();
+
+    if(!name) {
+        notify("Enter a display name.");
+        return;
+    }
+
+    state.name = name;
+    state.goal = goal;
+    saveState();
+    updateUI();
+    notify("Profile updated!");
+}
+
+function exportData() {
+    const blob = new Blob(
+        [JSON.stringify(state,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href=url;
+    a.download="kushal-dev-progress.json";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function resetData() {
+    if(!confirm("Reset all learning progress, XP, badges and projects?")) return;
+
+    state = {...defaultState};
+    saveState();
+
+    Object.keys(courses).forEach(renderCourse);
+    renderProjects();
+    renderAchievements();
+    renderCertificates();
+    updateUI();
+    notify("Progress has been reset.");
+}
+
+/* -----------------------------------------
+   15. DAILY MISSION
+----------------------------------------- */
+
+function checkDaily() {
+    if(!state.dailyDone && totalLessonsCompleted()>0) {
+        state.dailyDone = true;
+        awardXP(25,"Daily learning mission completed");
+        document.getElementById("dailyStatus").textContent =
+            "✓ Today's mission completed!";
+    }
+}
+
+/* -----------------------------------------
+   16. INITIALIZATION
+----------------------------------------- */
+
+function updateUI() {
+    document.getElementById("welcomeName").textContent = state.name;
+    document.getElementById("sidebarName").textContent = state.name;
+
+    updateLevelUI();
+    renderDashboard();
+}
+
+function initialize() {
+    Object.keys(courses).forEach(id=>renderCourse(id));
+
+    renderDashboard();
+    renderProjects();
+    renderAchievements();
+    renderCertificates();
+    displayQuiz();
+
+    updateUI();
+    checkBadges();
+
+    if(state.dailyDone) {
+        document.getElementById("dailyStatus").textContent =
+            "✓ Today's mission completed!";
+    }
+
+    runPlayground();
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
